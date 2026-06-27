@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fayda Management — Print OS</title>
+<meta name="description" content="Complete business operating system for Ethiopian print and advertising companies.">
+<!-- Local fonts for offline operation -->
+<link rel="stylesheet" href="vendor/fonts/outfit.css">
+<link rel="stylesheet" href="vendor/fonts/spacemono.css">
+<link rel="stylesheet" href="vendor/fonts/notosansethiopic.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LICENSE ACTIVATION SCREEN -->
+<div id="license-screen" style="display:none; position:fixed; inset:0; z-index:9999; background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0e1a 100%); align-items:center; justify-content:center; font-family:var(--font-head);">
+  <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:48px 44px; max-width:480px; width:90%; backdrop-filter:blur(20px); box-shadow:0 32px 80px rgba(0,0,0,0.6); text-align:center;">
+    <!-- Logo -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px;">
+      <img src="logo.png" alt="Fayda" style="width:52px;height:52px;border-radius:14px;box-shadow:0 8px 24px rgba(99,102,241,0.4);">
+      <div style="text-align:left;">
+        <div style="font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px;">Fayda Management</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.45);letter-spacing:0.5px;">Print OS — License Activation</div>
+      </div>
+    </div>
+
+    <!-- Lock icon -->
+    <div style="margin:28px auto 20px;width:64px;height:64px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+      <i class="fas fa-lock" style="font-size:26px;color:#6366f1;"></i>
+    </div>
+
+    <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:8px;">Activate Your License</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:32px;line-height:1.6;">Enter your shop name and the product key provided by your software supplier to unlock Fayda Management.</div>
+
+    <!-- Form -->
+    <div style="text-align:left;margin-bottom:16px;">
+      <label style="display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:6px;letter-spacing:0.5px;">SHOP NAME</label>
+      <input id="lic-shop-name" type="text" placeholder="e.g. Fayda Printing" style="width:100%;box-sizing:border-box;padding:12px 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-size:14px;font-family:var(--font-head);outline:none;transition:border 0.2s;" onfocus="this.style.borderColor='rgba(99,102,241,0.6)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'">
+    </div>
+    <div style="text-align:left;margin-bottom:24px;">
+      <label style="display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:6px;letter-spacing:0.5px;">PRODUCT KEY</label>
+      <input id="lic-key" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" style="width:100%;box-sizing:border-box;padding:12px 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-size:15px;font-family:'Space Mono',monospace;letter-spacing:2px;outline:none;transition:border 0.2s;" onfocus="this.style.borderColor='rgba(99,102,241,0.6)'" onblur="this.style.borderColor='rgba(255,255,255,0.12)'" oninput="formatLicenseKey(this)">
+    </div>
+
+    <!-- Error message -->
+    <div id="lic-error" style="display:none;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#fca5a5;text-align:left;"></div>
+    <!-- Success message -->
+    <div id="lic-success" style="display:none;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#86efac;text-align:left;"></div>
+
+    <!-- Activate Button -->
+    <button id="lic-activate-btn" onclick="activateLicense()" style="width:100%;padding:14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font-head);letter-spacing:0.3px;transition:opacity 0.2s,transform 0.1s;box-shadow:0 8px 24px rgba(99,102,241,0.4);" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'" onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'">
+      <i class="fas fa-key" style="margin-right:8px;"></i>Activate License
+    </button>
+
+    <div id="lic-machine-id" style="margin-top:20px;padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;font-size:11px;color:rgba(255,255,255,0.25);font-family:'Space Mono',monospace;"></div>
+    <div style="margin-top:16px;font-size:12px;color:rgba(255,255,255,0.3);">Contact your supplier with the Machine ID above if you need help activating.</div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <button class="lang-toggle-btn" onclick="toggleLanguage()" id="login-lang-btn" style="position:absolute;top:20px;right:20px;z-index:100;font-family:var(--font-head);font-size:12px;font-weight:600;padding:6px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);cursor:pointer;"><i class="fas fa-language" style="margin-right:6px;"></i>አማርኛ</button>
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="logo.png" alt="Fayda" class="login-logo-mark" style="width:56px;height:56px;border-radius:14px;object-fit:cover;">
+      <div>
+        <div class="login-logo-text">Fayda Management</div>
+        <div class="login-logo-sub">Print OS</div>
+      </div>
+    </div>
+    <div class="login-sub">// your business operating system</div>
+    <div class="login-label">Select Role</div>
+    <div class="login-roles">
+      <div class="role-btn active" id="role-admin" onclick="selectRole('admin',this)"><i class="fas fa-shield-halved"></i> Admin</div>
+      <div class="role-btn" id="role-employee" onclick="selectRole('employee',this)"><i class="fas fa-user"></i> Employee</div>
+    </div>
+    <input class="login-input" type="text" id="login-user" placeholder="Username" value="admin">
+    <input class="login-input" type="password" id="login-pass" placeholder="Password" value="1234">
+    <button class="login-btn" onclick="doLogin()">Sign In &nbsp;<i class="fas fa-arrow-right"></i></button>
+    <!-- Hint removed for clean presentation -->
+    <div id="login-error" class="login-error" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <img src="logo.png" alt="Fayda" class="sidebar-mark" style="width:36px;height:36px;border-radius:10px;object-fit:cover;">
+        <div>
+          <div class="sidebar-name">Fayda Mgmt</div>
+          <div class="sidebar-role" id="sidebar-role-label">admin</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section" data-i18n="nav_sec_overview">Overview</div>
+      <div class="nav-item active" onclick="nav('dashboard')" id="nav-dashboard"><i class="fas fa-gauge-high"></i> <span data-i18n="nav_dashboard">Dashboard</span></div>
+      <div class="nav-item" onclick="nav('production')" id="nav-production"><i class="fas fa-columns"></i> <span data-i18n="nav_production">Production</span></div>
+      <div class="nav-item" onclick="nav('calculator')" id="nav-calculator"><i class="fas fa-calculator"></i> <span data-i18n="nav_calculator">Calculator</span></div>
+
+      <div class="nav-section" data-i18n="nav_sec_operations">Operations</div>
+      <div class="nav-item" onclick="nav('quotes')" id="nav-quotes"><i class="fas fa-file-invoice-dollar"></i> <span data-i18n="nav_quotes">Quotes</span></div>
+      <div class="nav-item" onclick="nav('jobs')" id="nav-jobs"><i class="fas fa-briefcase"></i> <span data-i18n="nav_jobs">Jobs</span></div>
+      <div class="nav-item" onclick="nav('customers')" id="nav-customers"><i class="fas fa-users"></i> <span data-i18n="nav_customers">Customers</span></div>
+      <div class="nav-item" onclick="nav('payments')" id="nav-payments"><i class="fas fa-money-bill-wave"></i> <span data-i18n="nav_payments">Payments</span></div>
+      <div class="nav-item" onclick="nav('debt')" id="nav-debt"><i class="fas fa-triangle-exclamation"></i> <span data-i18n="nav_debt">Debt Tracker</span></div>
+      <div class="nav-item" onclick="nav('files')" id="nav-files"><i class="fas fa-folder-open"></i> <span data-i18n="nav_files">Design Log</span></div>
+      <div class="nav-item" onclick="nav('attendance')" id="nav-attendance"><i class="fas fa-clipboard-user"></i> <span data-i18n="nav_attendance">Attendance</span></div>
+      <div class="nav-item" onclick="nav('chat')" id="nav-chat"><i class="fas fa-comments"></i> <span data-i18n="nav_chat">Chat & Team</span></div>
+
+      <div class="nav-section admin-only" data-i18n="nav_sec_mgmt">Management</div>
+      <div class="nav-item admin-only" onclick="nav('employees')" id="nav-employees"><i class="fas fa-id-badge"></i> <span data-i18n="nav_employees">Employees</span></div>
+      <div class="nav-item admin-only" onclick="nav('stock')" id="nav-stock"><i class="fas fa-boxes-stacked"></i> <span data-i18n="nav_stock">Stock</span></div>
+      <div class="nav-item admin-only" onclick="nav('waste')" id="nav-waste"><i class="fas fa-trash-can"></i> <span data-i18n="nav_waste">Waste Log</span></div>
+      <div class="nav-item admin-only" onclick="nav('analytics')" id="nav-analytics"><i class="fas fa-chart-line"></i> <span data-i18n="nav_analytics">Analytics</span></div>
+      <div class="nav-item admin-only" onclick="nav('activity')" id="nav-activity"><i class="fas fa-clock-rotate-left"></i> <span data-i18n="nav_activity">Activity Log</span></div>
+      <div class="nav-item admin-only" onclick="nav('settings')" id="nav-settings"><i class="fas fa-sliders"></i> <span data-i18n="nav_settings">Settings</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button class="ctrl-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle theme"><i class="fas fa-moon" id="theme-icon"></i></button>
+        <button class="ctrl-btn" onclick="nav('activity')" title="Activity Log" class="admin-only"><i class="fas fa-bell"></i> <span class="notif-dot" id="notif-dot" style="display:none"></span></button>
+        <button class="ctrl-btn" onclick="toggleLanguage()" id="sidebar-lang-btn" title="Switch Language" style="font-family:var(--font-head);font-size:11px;font-weight:600;padding:0 8px;width:auto;min-width:32px;">አማ</button>
+      </div>
+      <div class="user-row">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div style="flex:1;min-width:0;">
+          <div class="user-name" id="user-name-display">Admin</div>
+          <div class="user-role-tag" id="user-role-display">Administrator</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()" title="Logout"><i class="fas fa-right-from-bracket"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main" id="main-content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title" id="dash-greeting">Dashboard</div>
+          <div class="page-sub" id="dash-date">Loading...</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="nav('quotes')"><i class="fas fa-file-invoice-dollar"></i> New Quote</button>
+          <button class="btn btn-primary" onclick="openNewJobModal()"><i class="fas fa-plus"></i> New Job</button>
+        </div>
+      </div>
+      <div id="dash-reminder-container" style="display:none;margin-bottom:16px;"></div>
+      <div class="stats-grid" id="dash-stats"></div>
+      <div class="grid-2-1" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Active Jobs</span>
+            <span class="badge badge-blue" id="active-job-count">0</span>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Employee</th><th>Status</th><th>Balance</th></tr></thead>
+            <tbody id="dash-jobs-table"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Outstanding Debt</span></div>
+          <div class="card-body" id="dash-debt-list"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Awaiting Approval</span><span class="badge badge-amber" id="approval-count">0</span></div>
+          <div class="card-body" id="dash-approval-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Low Stock Alerts</span></div>
+          <div class="card-body" id="dash-stock-alerts"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EMPLOYEE DASHBOARD ── -->
+    <div class="page" id="page-emp-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="page-title" id="emp-dash-greeting">My Dashboard</div>
+          <div class="page-sub">Your assigned jobs and tasks</div>
+        </div>
+      </div>
+      <div id="emp-dash-reminder-container" style="display:none;margin-bottom:16px;"></div>
+      <div class="stats-grid" id="emp-dash-stats"></div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">My Jobs</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Status</th><th>Balance</th><th>Actions</th></tr></thead>
+          <tbody id="emp-jobs-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRODUCTION KANBAN ── -->
+    <div class="page" id="page-production">
+      <div class="page-header">
+        <div><div class="page-title">Production Board</div><div class="page-sub">Live Kanban view of all active jobs</div></div>
+        <button class="btn btn-primary" onclick="openNewJobModal()"><i class="fas fa-plus"></i> New Job</button>
+      </div>
+      
+      <!-- Sub-navigation Tabs -->
+      <div style="display:flex;gap:12px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;">
+        <button class="btn btn-sm btn-primary" id="prod-tab-kanban" onclick="switchProdTab('kanban')"><i class="fas fa-columns"></i> Kanban Board</button>
+        <button class="btn btn-sm btn-ghost" id="prod-tab-printroom" onclick="switchProdTab('printroom')"><i class="fas fa-print"></i> Printing Room Queue</button>
+      </div>
+
+      <div id="prod-view-kanban">
+        <div class="toolbar">
+          <select class="filter-select" id="kanban-emp-filter" onchange="renderKanban()"><option value="">All Employees</option></select>
+          <select class="filter-select" id="kanban-priority-filter" onchange="renderKanban()">
+            <option value="">All Priority</option>
+            <option value="urgent">Urgent</option>
+            <option value="normal">Normal</option>
+          </select>
+        </div>
+        <div class="kanban" id="kanban-board"></div>
+      </div>
+
+      <div id="prod-view-printroom" style="display:none;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Files in Print Queue</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job ID</th>
+                  <th>Customer</th>
+                  <th>File Name</th>
+                  <th>Type</th>
+                  <th>Added By</th>
+                  <th>Date Attached</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="printroom-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── QUOTES ── -->
+    <div class="page" id="page-quotes">
+      <div class="page-header">
+        <div><div class="page-title">Quotations</div><div class="page-sub">Create and manage price quotes</div></div>
+        <button class="btn btn-primary" onclick="openNewQuoteModal()"><i class="fas fa-plus"></i> New Quote</button>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap"><i class="fas fa-magnifying-glass"></i><input class="search-input" placeholder="Search quotes..." id="quotes-search" oninput="renderQuotes()"></div>
+        <select class="filter-select" id="quotes-status-filter" onchange="renderQuotes()">
+          <option value="">All</option>
+          <option value="pending">Pending</option>
+          <option value="converted">Converted</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="quotes-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── JOBS ── -->
+    <div class="page" id="page-jobs">
+      <div class="page-header">
+        <div><div class="page-title">Jobs</div><div class="page-sub">All orders and their workflow</div></div>
+        <button class="btn btn-primary" onclick="openNewJobModal()"><i class="fas fa-plus"></i> New Job</button>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap"><i class="fas fa-magnifying-glass"></i><input class="search-input" placeholder="Search jobs, customers, IDs..." id="jobs-search" oninput="renderJobs()"></div>
+        <select class="filter-select" id="jobs-status-filter" onchange="renderJobs()">
+          <option value="">All Status</option>
+          <option value="new">New</option>
+          <option value="design">Design</option>
+          <option value="approval">Awaiting Approval</option>
+          <option value="approved">Approved</option>
+          <option value="printing">Printing</option>
+          <option value="completed">Completed</option>
+          <option value="delivered">Delivered</option>
+        </select>
+        <select class="filter-select" id="jobs-emp-filter" onchange="renderJobs()"><option value="">All Employees</option></select>
+        <select class="filter-select" id="jobs-priority-filter" onchange="renderJobs()">
+          <option value="">All Priority</option>
+          <option value="urgent">Urgent</option>
+          <option value="normal">Normal</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Employee</th><th>Price</th><th>Balance</th><th>Status</th><th>Priority</th><th>Actions</th></tr></thead>
+          <tbody id="jobs-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CUSTOMERS ── -->
+    <div class="page" id="page-customers">
+      <div class="page-header">
+        <div><div class="page-title">Customers</div><div class="page-sub">Customer database and history</div></div>
+        <button class="btn btn-primary" onclick="openModal('modal-new-customer')"><i class="fas fa-plus"></i> Add Customer</button>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap"><i class="fas fa-magnifying-glass"></i><input class="search-input" placeholder="Search by name or phone..." id="customers-search" oninput="renderCustomers()"></div>
+        <select class="filter-select" id="customers-type-filter" onchange="renderCustomers()">
+          <option value="">All Types</option>
+          <option value="walk-in">Walk-in</option>
+          <option value="corporate">Corporate</option>
+          <option value="government">Government</option>
+          <option value="ngo">NGO</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Phone</th><th>Type</th><th>Total Jobs</th><th>Total Billed</th><th>Outstanding</th><th>Actions</th></tr></thead>
+          <tbody id="customers-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAYMENTS ── -->
+    <div class="page" id="page-payments">
+      <div class="page-header">
+        <div><div class="page-title">Payments</div><div class="page-sub">All incoming payment records</div></div>
+        <button class="btn btn-primary" onclick="openModal('modal-record-payment')"><i class="fas fa-plus"></i> Record Payment</button>
+      </div>
+      <div class="stats-grid" id="payment-stats"></div>
+      <div class="toolbar">
+        <div class="search-wrap"><i class="fas fa-magnifying-glass"></i><input class="search-input" placeholder="Search payments..." id="payments-search" oninput="renderPayments()"></div>
+        <select class="filter-select" id="payments-method-filter" onchange="renderPayments()">
+          <option value="">All Methods</option>
+          <option value="cash">Cash</option>
+          <option value="telebirr">Telebirr</option>
+          <option value="cbe">CBE</option>
+          <option value="bank_transfer">Bank Transfer</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>Date</th><th>Customer</th><th>Job ID</th><th>Amount (ETB)</th><th>Method</th><th>Reference</th><th>Recorded By</th></tr></thead>
+          <tbody id="payments-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DEBT TRACKER ── -->
+    <div class="page" id="page-debt">
+      <div class="page-header">
+        <div><div class="page-title">Debt Tracker</div><div class="page-sub">All outstanding customer balances</div></div>
+      </div>
+      <div class="stats-grid" id="debt-stats"></div>
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Customers with Outstanding Balance</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Customer</th><th>Phone</th><th>Open Jobs</th><th>Total Owed</th><th>Oldest Debt</th><th>Aging</th><th>Actions</th></tr></thead>
+            <tbody id="debt-table"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Debt Aging Summary</span></div>
+          <div class="card-body" id="debt-aging"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FILES ── -->
+    <div class="page" id="page-files">
+      <div class="page-header">
+        <div><div class="page-title">File Management</div><div class="page-sub">Index of all job file locations — files stay on your computer</div></div>
+      </div>
+      <div style="background:var(--teal-dim2);border:1px solid var(--teal-dim);border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--text2);display:flex;align-items:center;gap:10px;">
+        <i class="fas fa-info-circle" style="color:var(--teal)"></i>
+        <span>Files are stored on your company's computers. Fayda Management keeps track of <strong>where</strong> they are. Search by customer, job, or date to find any file instantly.</span>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap"><i class="fas fa-magnifying-glass"></i><input class="search-input" placeholder="Search by customer, job, filename, date..." id="files-search" oninput="renderFiles()"></div>
+        <select class="filter-select" id="files-type-filter" onchange="renderFiles()">
+          <option value="">All Types</option>
+          <option value="design">Design File</option>
+          <option value="proof">Proof</option>
+          <option value="final">Final/Print File</option>
+          <option value="receipt">Receipt</option>
+          <option value="other">Other</option>
+        </select>
+        <select class="filter-select" id="files-approval-filter" onchange="renderFiles()">
+          <option value="">All Approvals</option>
+          <option value="approved">Approved</option>
+          <option value="pending">Pending</option>
+          <option value="revision">Revision</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>File / Path</th><th>Job ID</th><th>Customer</th><th>Type</th><th>Version</th><th>Approval</th><th>Added By</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="files-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EMPLOYEES ── -->
+    <div class="page admin-only" id="page-employees">
+      <div class="page-header">
+        <div><div class="page-title">Employees</div><div class="page-sub">Team management and performance</div></div>
+        <button class="btn btn-primary" onclick="openModal('modal-new-employee')"><i class="fas fa-plus"></i> Add Employee</button>
+      </div>
+      <div class="stats-grid" id="emp-stats"></div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Active Jobs</th><th>Completed</th><th>Delayed</th><th>Performance</th><th>Actions</th></tr></thead>
+          <tbody id="employees-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STOCK ── -->
+    <div class="page admin-only" id="page-stock">
+      <div class="page-header">
+        <div><div class="page-title">Stock & Inventory</div><div class="page-sub">Materials, usage tracking and alerts</div></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" onclick="openModal('modal-stock-transaction')"><i class="fas fa-arrows-up-down"></i> Log Transaction</button>
+          <button class="btn btn-primary" onclick="openModal('modal-new-stock')"><i class="fas fa-plus"></i> Add Material</button>
+        </div>
+      </div>
+      <div class="stats-grid" id="stock-stats"></div>
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header"><span class="card-title">All Materials</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Material</th><th>Category</th><th>Stock</th><th>Min Level</th><th>Unit</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="stock-table"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Recent Transactions</span></div>
+          <div class="card-body" id="stock-txn-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WASTE LOG ── -->
+    <div class="page admin-only" id="page-waste">
+      <div class="page-header">
+        <div><div class="page-title">Waste Log</div><div class="page-sub">Track failed prints and material waste</div></div>
+        <button class="btn btn-primary" onclick="openModal('modal-log-waste')"><i class="fas fa-plus"></i> Log Waste</button>
+      </div>
+      <div class="stats-grid" id="waste-stats"></div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>Date</th><th>Job ID</th><th>Material</th><th>Quantity</th><th>Reason</th><th>Est. Cost (ETB)</th><th>Logged By</th></tr></thead>
+          <tbody id="waste-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ANALYTICS ── -->
+    <div class="page admin-only" id="page-analytics">
+      <div class="page-header">
+        <div><div class="page-title">Analytics</div><div class="page-sub">Business performance overview</div></div>
+        <select class="filter-select" id="analytics-period" onchange="renderAnalytics()">
+          <option value="month">This Month</option>
+          <option value="last_month">Last Month</option>
+          <option value="quarter">This Quarter</option>
+          <option value="year">This Year</option>
+          <option value="all">All Time</option>
+        </select>
+      </div>
+      <div class="stats-grid" id="analytics-stats"></div>
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Revenue by Service</span></div>
+          <div class="card-body" id="analytics-service"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Payment Methods</span></div>
+          <div class="card-body" id="analytics-methods"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Employee Performance</span></div>
+          <div class="card-body" id="analytics-emp-perf"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Monthly Revenue Trend</span></div>
+          <div class="card-body" id="analytics-trend"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ACTIVITY LOG ── -->
+    <div class="page admin-only" id="page-activity">
+      <div class="page-header">
+        <div><div class="page-title">Activity Log</div><div class="page-sub">Complete audit trail of all actions</div></div>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap"><i class="fas fa-magnifying-glass"></i><input class="search-input" placeholder="Search activity..." id="activity-search" oninput="renderActivity()"></div>
+        <select class="filter-select" id="activity-type-filter" onchange="renderActivity()">
+          <option value="">All Types</option>
+          <option value="job">Job</option>
+          <option value="payment">Payment</option>
+          <option value="customer">Customer</option>
+          <option value="file">File</option>
+          <option value="stock">Stock</option>
+          <option value="approval">Approval</option>
+          <option value="waste">Waste</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table><thead><tr><th>Time</th><th>User</th><th>Type</th><th>Action</th><th>Reference</th></tr></thead>
+          <tbody id="activity-table"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STANDALONE SALES CALCULATOR ── -->
+    <div class="page" id="page-calculator">
+      <div class="page-header">
+        <div>
+          <div class="page-title" data-i18n="calc_title">Sales Calculator</div>
+          <div class="page-sub" data-i18n="calc_sub">Manual & automatic estimation and margin oversight</div>
+        </div>
+      </div>
+      <div class="grid-2-1">
+        <!-- Calculator Inputs -->
+        <div class="card">
+          <div class="card-header"><span class="card-title" data-i18n="calc_inputs">Calculator Inputs</span></div>
+          <div class="card-body">
+            <div class="form-grid cols-2">
+              <div class="form-group span-2">
+                <label class="form-label" data-i18n="calc_service">Select Service Category</label>
+                <select class="form-input form-select" id="calc-service-select" onchange="onCalcServiceChange()">
+                  <option value="">— Select Service —</option>
+                </select>
+              </div>
+
+              <!-- Auto-Pricing Fields -->
+              <div class="form-group" id="calc-field-width" style="display:none;">
+                <label class="form-label" data-i18n="calc_width">Width (meters)</label>
+                <input class="form-input" type="number" id="calc-width" placeholder="e.g. 3.0" step="0.1" oninput="runCalculator()">
+              </div>
+              <div class="form-group" id="calc-field-height" style="display:none;">
+                <label class="form-label" data-i18n="calc_height">Height (meters)</label>
+                <input class="form-input" type="number" id="calc-height" placeholder="e.g. 2.0" step="0.1" oninput="runCalculator()">
+              </div>
+              <div class="form-group span-2" id="calc-toggle-extra-group" style="display:none; margin-top: -6px; margin-bottom: 6px;">
+                <button type="button" class="btn btn-xs btn-ghost" id="calc-btn-toggle-extra" onclick="toggleExtraFields('calc')" style="color:var(--text2);font-weight:600;"><i class="fas fa-plus"></i> <span data-i18n="btn_add_margins">Add Bleed/Margins</span></button>
+              </div>
+              <div class="form-group" id="calc-field-extra-width" style="display:none;">
+                <label class="form-label" data-i18n="calc_extra_width">Add more on Width (meters)</label>
+                <input class="form-input" type="number" id="calc-extra-width" placeholder="e.g. 0.1" step="0.01" min="0" oninput="runCalculator()">
+              </div>
+              <div class="form-group" id="calc-field-extra-height" style="display:none;">
+                <label class="form-label" data-i18n="calc_extra_height">Add more on Height (meters)</label>
+                <input class="form-input" type="number" id="calc-extra-height" placeholder="e.g. 0.1" step="0.01" min="0" oninput="runCalculator()">
+              </div>
+              <div class="form-group" id="calc-field-qty" style="display:none;">
+                <label class="form-label" data-i18n="calc_qty">Quantity</label>
+                <input class="form-input" type="number" id="calc-qty" placeholder="e.g. 500" oninput="runCalculator()">
+              </div>
+
+              <div class="form-group span-2">
+                <label class="form-label" data-i18n="calc_pricing_mode">Pricing Mode</label>
+                <div style="display:flex;gap:12px;margin-top:6px;">
+                  <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer">
+                    <input type="radio" name="calc-price-mode" value="auto" checked onchange="onCalcServiceChange()"> <span data-i18n="calc_auto">Automatic Rate</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);cursor:pointer">
+                    <input type="radio" name="calc-price-mode" value="manual" onchange="onCalcServiceChange()"> <span data-i18n="calc_manual">Manual Override</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group" id="calc-field-rate-override" style="display:none;">
+                <label class="form-label" data-i18n="calc_unit_price">Unit Rate (ETB)</label>
+                <input class="form-input" type="number" id="calc-rate-override" placeholder="Custom rate" oninput="runCalculator()">
+              </div>
+
+              <div class="form-group span-2">
+                <label class="form-label" data-i18n="calc_finishing">Finishing & Add-ons</label>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));gap:10px;margin-top:8px;">
+                  <label class="calc-checkbox-card" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;background:var(--bg2);">
+                    <input type="checkbox" id="calc-finish-grommets" onchange="runCalculator()">
+                    <span data-i18n="calc_grommets">Eyelets/Grommets</span>
+                  </label>
+                  <label class="calc-checkbox-card" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;background:var(--bg2);">
+                    <input type="checkbox" id="calc-finish-lamination" onchange="runCalculator()">
+                    <span data-i18n="calc_lamination">Lamination</span>
+                  </label>
+                  <label class="calc-checkbox-card" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;background:var(--bg2);">
+                    <input type="checkbox" id="calc-finish-mounting" onchange="runCalculator()">
+                    <span data-i18n="calc_mounting">Board Mounting</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" data-i18n="calc_discount">Discount (%)</label>
+                <input class="form-input" type="number" id="calc-discount" value="0" min="0" max="100" oninput="runCalculator()">
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="calc_markup">Profit Markup (%)</label>
+                <input class="form-input" type="number" id="calc-markup" value="0" min="0" oninput="runCalculator()">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Margin & Profitability Outputs -->
+        <div class="card" style="background:var(--bg3)">
+          <div class="card-header"><span class="card-title" data-i18n="calc_results">Estimation Results</span></div>
+          <div class="card-body">
+            <div class="calc-result-box" style="padding:16px;background:var(--bg4);border-radius:var(--radius);text-align:center;border:1px dashed var(--border)">
+              <div class="calc-result-label" style="font-size:12px;color:var(--text2);text-transform:uppercase" data-i18n="calc_total_price">Calculated Customer Price</div>
+              <div class="calc-result-value" id="calc-customer-price" style="font-size:28px;font-weight:800;color:var(--teal);margin-top:4px;">ETB 0.00</div>
+            </div>
+            
+            <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:16px;">
+              <div class="job-detail-section-title" style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--text)"><i class="fas fa-chart-line" style="color:var(--teal)"></i> <span data-i18n="calc_margin_oversight">Margin & Profit Oversight</span></div>
+              <div class="job-detail-grid" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="job-detail-item" style="display:flex;flex-direction:column;"><label style="font-size:11px;color:var(--text3)" data-i18n="calc_base_cost">Estimated Base Cost</label><span id="calc-base-cost" style="font-size:13px;color:var(--text2)">ETB 0.00</span></div>
+                <div class="job-detail-item" style="display:flex;flex-direction:column;"><label style="font-size:11px;color:var(--text3)" data-i18n="calc_addons_cost">Add-ons Cost</label><span id="calc-addons-cost" style="font-size:13px;color:var(--text2)">ETB 0.00</span></div>
+                <div class="job-detail-item" style="display:flex;flex-direction:column;"><label style="font-size:11px;color:var(--text3)" data-i18n="calc_net_cost">Total Est. Cost</label><span id="calc-total-cost" style="font-size:13px;color:var(--text2)">ETB 0.00</span></div>
+                <div class="job-detail-item" style="display:flex;flex-direction:column;"><label style="font-size:11px;color:var(--text3)" data-i18n="calc_profit">Gross Profit Margin</label><span id="calc-gross-profit" style="font-size:13px;font-weight:700;color:var(--teal)">ETB 0.00</span></div>
+              </div>
+              <div class="margin-gauge-wrap" style="margin-top:16px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px;">
+                  <span data-i18n="calc_margin_pct">Profit Margin (%)</span>
+                  <span id="calc-margin-percent" style="font-weight:700;">0%</span>
+                </div>
+                <div class="progress-bar-wrap" style="height:8px;background:var(--bg4);border-radius:4px;overflow:hidden">
+                  <div class="progress-bar-fill" id="calc-margin-bar" style="width:0%;height:100%;background:var(--teal)"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-primary" onclick="convertCalcToJob()"><i class="fas fa-plus"></i> <span data-i18n="calc_create_job">Create Job from Est</span></button>
+              <button class="btn btn-ghost" onclick="convertCalcToQuote()"><i class="fas fa-file-invoice-dollar"></i> <span data-i18n="calc_create_quote">Create Quote from Est</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ATTENDANCE SYSTEM ── -->
+    <div class="page" id="page-attendance">
+      <div class="page-header">
+        <div>
+          <div class="page-title" data-i18n="attend_title">Attendance Panel</div>
+          <div class="page-sub" data-i18n="attend_sub">Track clock-in, check working hours, and log attendance</div>
+        </div>
+      </div>
+      
+      <!-- Employee Punch Panel -->
+      <div class="grid-2-1">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 20px;text-align:center;">
+          <div style="font-size:14px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;" id="attend-date-today">Addis Ababa, Ethiopia</div>
+          <div style="font-size:48px;font-family:var(--font-mono);font-weight:700;color:var(--teal);margin:10px 0;" id="attend-clock">00:00:00</div>
+          
+          <div class="attend-status-box" id="attend-status-display" style="margin-bottom:20px;padding:8px 16px;background:var(--bg4);border-radius:20px;font-size:13px;font-weight:600;">
+            <i class="fas fa-circle-question"></i> <span data-i18n="attend_not_logged">Not Checked In Today</span>
+          </div>
+
+          <div style="display:flex;gap:12px;">
+            <button class="btn btn-primary btn-lg" id="btn-clock-in" onclick="punchIn()"><i class="fas fa-right-to-bracket"></i> <span data-i18n="attend_checkin">Check In</span></button>
+            <button class="btn btn-danger btn-lg" id="btn-clock-out" onclick="punchOut()" disabled><i class="fas fa-right-from-bracket"></i> <span data-i18n="attend_checkout">Check Out</span></button>
+          </div>
+          <p style="font-size:12px;color:var(--text3);margin-top:16px;" data-i18n="attend_hint">Official shift: 8:30 AM — 5:30 PM. Late check-ins are flagged automatically.</p>
+        </div>
+
+        <!-- Personal Log -->
+        <div class="card">
+          <div class="card-header"><span class="card-title" data-i18n="attend_my_logs">My Log (This Month)</span></div>
+          <div class="table-wrap" style="max-height:240px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="attend_col_date">Date</th>
+                  <th data-i18n="attend_col_in">In</th>
+                  <th data-i18n="attend_col_out">Out</th>
+                  <th data-i18n="attend_col_hrs">Hours</th>
+                  <th data-i18n="attend_col_status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-my-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin oversight panel -->
+      <div class="card admin-only" style="margin-top:16px;">
+        <div class="card-header"><span class="card-title" data-i18n="attend_admin_panel">Oversight Dashboard</span></div>
+        <div class="card-body">
+          <div class="stats-grid" id="attendance-admin-stats" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px;"></div>
+          
+          <div class="table-wrap">
+            <h4 style="font-size:14px;color:var(--text);margin-bottom:10px;"><i class="fas fa-list-check" style="color:var(--teal)"></i> <span data-i18n="attend_today_log">Today's Staff Log</span></h4>
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="attend_col_emp">Employee</th>
+                  <th data-i18n="attend_col_date">Date</th>
+                  <th data-i18n="attend_col_in">Check In</th>
+                  <th data-i18n="attend_col_out">Check Out</th>
+                  <th data-i18n="attend_col_hrs">Total Hours</th>
+                  <th data-i18n="attend_col_status">Status</th>
+                  <th data-i18n="attend_col_notes">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-admin-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHAT & TEAM SYSTEM ── -->
+    <div class="page" id="page-chat">
+      <div class="page-header">
+        <div>
+          <div class="page-title" data-i18n="nav_chat">Chat & Team</div>
+          <div class="page-sub">Team communication channel and direct messages</div>
+        </div>
+      </div>
+      
+      <div class="chat-container">
+        <!-- Sidebar (Rooms and Staff list) -->
+        <div class="chat-sidebar">
+          <div class="chat-sidebar-section">
+            <div class="chat-sidebar-section-title">Channels</div>
+            <div class="chat-channel-item active" id="chat-channel-general" onclick="selectChatTarget('all', 'Print Shop General', true)">
+              <i class="fas fa-hashtag"></i>
+              <span class="chat-channel-name">Print Shop General</span>
+            </div>
+          </div>
+          
+          <div class="chat-sidebar-section" style="flex: 1; display: flex; flex-direction: column; overflow: hidden; margin-top: 10px;">
+            <div class="chat-sidebar-section-title">Staff Members</div>
+            <div class="chat-users-list" id="chat-users-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Active Chat Window -->
+        <div class="chat-window">
+          <div class="chat-window-header">
+            <div class="chat-active-target-info">
+              <div class="chat-active-avatar" id="chat-active-avatar"><i class="fas fa-hashtag"></i></div>
+              <div>
+                <div class="chat-active-name" id="chat-active-name">Print Shop General</div>
+                <div class="chat-active-status" id="chat-active-status">Group chat for all employees</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chat-messages" id="chat-messages-container">
+            <!-- Messages populated dynamically -->
+          </div>
+          
+          <div class="chat-input-area">
+            <input type="text" class="chat-input-field" id="chat-input" placeholder="Type a message here..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn btn-primary" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="page admin-only" id="page-settings">
+      <div class="page-header">
+        <div><div class="page-title">Settings</div><div class="page-sub">Configure services, pricing, and system options</div></div>
+        <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-floppy-disk"></i> Save Changes</button>
+      </div>
+
+      <!-- COMPANY INFO -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header"><span class="card-title"><i class="fas fa-building" style="color:var(--teal);margin-right:8px"></i>Company Information</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Company Name</label><input class="form-input" id="setting-company-name" placeholder="Your Print House Name"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="setting-company-phone" placeholder="+251..."></div>
+            <div class="form-group span-2"><label class="form-label">Address</label><input class="form-input" id="setting-company-address" placeholder="Addis Ababa, Ethiopia"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE RATES -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <span class="card-title"><i class="fas fa-tag" style="color:var(--teal);margin-right:8px"></i>Service Price Rates</span>
+          <button class="btn btn-sm btn-ghost" onclick="openModal('modal-new-service')"><i class="fas fa-plus"></i> Add Service</button>
+        </div>
+        <div class="card-body">
+          <p style="font-size:12px;color:var(--text3);margin-bottom:12px;">These rates are used to auto-calculate job prices. Changes apply to all new jobs.</p>
+          <div id="settings-rates-grid"></div>
+        </div>
+      </div>
+
+      <!-- BANK ACCOUNTS -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <span class="card-title"><i class="fas fa-landmark" style="color:var(--teal);margin-right:8px"></i>Bank Accounts</span>
+          <button class="btn btn-sm btn-ghost" onclick="addBankAccount()"><i class="fas fa-plus"></i> Add Account</button>
+        </div>
+        <div class="card-body" id="settings-bank-accounts"></div>
+      </div>
+
+      <!-- EMPLOYEE ACCOUNTS -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <span class="card-title"><i class="fas fa-users-gear" style="color:var(--teal);margin-right:8px"></i>System Users</span>
+          <button class="btn btn-sm btn-ghost" onclick="openModal('modal-new-employee')"><i class="fas fa-plus"></i> Add User</button>
+        </div>
+        <div class="card-body" id="settings-users-list"></div>
+      </div>
+    </div>
+
+  </div><!-- end main -->
+</div><!-- end app -->
+
+<!-- TOAST -->
+<div id="toast"><i class="fas fa-check-circle"></i><span id="toast-msg"></span></div>
+
+<!-- ═══════════════════════════ MODALS ═══════════════════════════ -->
+
+<!-- NEW / EDIT JOB -->
+<div class="modal-overlay" id="modal-new-job">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="job-modal-title">New Job</div>
+      <button class="modal-close" onclick="closeModal('modal-new-job')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="job-edit-id">
+      <div class="form-grid">
+        <div class="form-group" style="position:relative;">
+          <label class="form-label">Customer *</label>
+          <input class="form-input" id="job-customer-text" placeholder="Type customer name..." autocomplete="off"
+            oninput="filterCustomerSuggestions()" onfocus="filterCustomerSuggestions()" onblur="setTimeout(()=>document.getElementById('customer-suggestions').style.display='none',200)">
+          <input type="hidden" id="job-customer-id">
+          <div id="customer-suggestions" class="autocomplete-dropdown" style="display:none;"></div>
+          <div style="margin-top:4px;">
+            <button type="button" class="btn btn-sm btn-ghost" onclick="openModal('modal-new-customer')" style="font-size:11px;padding:4px 10px;">
+              <i class="fas fa-plus"></i> Add New Customer
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Customer Phone</label>
+          <input class="form-input" id="job-customer-phone" placeholder="+251...">
+        </div>
+
+        <div class="form-group" style="position:relative;">
+          <label class="form-label">Service *</label>
+          <input class="form-input" id="job-service-text" placeholder="Banner, Sticker, Business Card..." autocomplete="off"
+            oninput="filterServiceSuggestions();updateJobPrice()" onfocus="filterServiceSuggestions()" onblur="setTimeout(()=>document.getElementById('service-suggestions').style.display='none',200)">
+          <input type="hidden" id="job-service-id">
+          <div id="service-suggestions" class="autocomplete-dropdown" style="display:none;"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Machine</label>
+          <select class="form-input form-select" id="job-machine">
+            <option value="">— Select Machine —</option>
+            <option value="banner_printer">Banner Printer</option>
+            <option value="konica_minolta">Konica Minolta</option>
+            <option value="epson">Epson Printer</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Area-based fields -->
+        <div class="form-group" id="field-width" style="display:none;">
+          <label class="form-label">Width (meters)</label>
+          <input class="form-input" type="number" id="job-width" placeholder="e.g. 3.0" step="0.1" min="0.1" oninput="updateJobPrice()">
+        </div>
+        <div class="form-group" id="field-height" style="display:none;">
+          <label class="form-label">Height (meters)</label>
+          <input class="form-input" type="number" id="job-height" placeholder="e.g. 2.0" step="0.1" min="0.1" oninput="updateJobPrice()">
+        </div>
+        <div class="form-group span-2" id="job-toggle-extra-group" style="display:none; margin-top: -6px; margin-bottom: 6px;">
+          <button type="button" class="btn btn-xs btn-ghost" id="job-btn-toggle-extra" onclick="toggleExtraFields('job')" style="color:var(--text2);font-weight:600;"><i class="fas fa-plus"></i> <span data-i18n="btn_add_margins">Add Bleed/Margins</span></button>
+        </div>
+        <div class="form-group" id="field-extra-width" style="display:none;">
+          <label class="form-label" data-i18n="calc_extra_width">Add more on Width (meters)</label>
+          <input class="form-input" type="number" id="job-extra-width" placeholder="e.g. 0.1" step="0.01" min="0" oninput="updateJobPrice()">
+        </div>
+        <div class="form-group" id="field-extra-height" style="display:none;">
+          <label class="form-label" data-i18n="calc_extra_height">Add more on Height (meters)</label>
+          <input class="form-input" type="number" id="job-extra-height" placeholder="e.g. 0.1" step="0.01" min="0" oninput="updateJobPrice()">
+        </div>
+
+        <!-- Unit-based fields -->
+        <div class="form-group" id="field-qty" style="display:none;">
+          <label class="form-label">Quantity</label>
+          <input class="form-input" type="number" id="job-qty" placeholder="e.g. 500" min="1" oninput="updateJobPrice()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="job_lbl_price">Total Price (ETB) *</label>
+          <input class="form-input" type="number" id="job-price" placeholder="Auto-calculated or enter manually" min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="job_lbl_deposit">Deposit Paid (ETB)</label>
+          <input class="form-input" type="number" id="job-deposit" placeholder="0" min="0" step="0.01" value="0">
+        </div>
+        <div class="form-group" id="field-deposit-method">
+          <label class="form-label">Deposit Payment Method</label>
+          <select class="form-input form-select" id="job-deposit-method">
+            <option value="cash">Cash</option>
+            <option value="telebirr">Telebirr</option>
+            <option value="cbe">CBE Birr</option>
+            <option value="bank_transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="job_lbl_deadline">Deadline / Due Date</label>
+          <input class="form-input" type="date" id="job-deadline">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="job_lbl_cost">Estimated Base Cost (ETB)</label>
+          <input class="form-input" type="number" id="job-cost-estimate" placeholder="Optional cost" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="job_lbl_assigned">Assigned Employee</label>
+          <select class="form-input form-select" id="job-employee-id">
+            <option value="">— Unassigned —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="job_lbl_priority">Priority</label>
+          <select class="form-input form-select" id="job-priority">
+            <option value="normal">Normal</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="job_lbl_status">Status</label>
+          <select class="form-input form-select" id="job-status">
+            <option value="new">New</option>
+            <option value="design">Design</option>
+            <option value="approval">Awaiting Approval</option>
+            <option value="approved">Approved</option>
+            <option value="printing">Printing</option>
+            <option value="completed">Completed</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </div>
+        <div class="form-group span-2">
+          <label class="form-label">Notes / Print Instructions</label>
+          <textarea class="form-input form-textarea" id="job-notes" placeholder="Material type, finishing notes, colors, special instructions..."></textarea>
+        </div>
+      </div>
+
+      <!-- Multi-item job section -->
+      <div id="job-items-section" style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="font-size:13px;font-weight:600;color:var(--text2);"><i class="fas fa-list-ul" style="color:var(--teal);margin-right:6px;"></i>Additional Items <span style="font-size:11px;color:var(--text3);font-weight:400;">(optional — add more banners, stickers, etc.)</span></div>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="addJobItem()" style="font-size:11px;">
+            <i class="fas fa-plus"></i> Add Item
+          </button>
+        </div>
+        <div id="job-items-list"></div>
+        <div id="job-items-total" style="display:none;text-align:right;font-size:13px;font-weight:700;color:var(--teal);margin-top:8px;"></div>
+      </div>
+
+      <!-- Price preview -->
+      <div id="price-preview" style="display:none;margin-top:12px;padding:12px 16px;background:var(--teal-dim2);border:1px solid var(--teal-dim);border-radius:var(--radius);">
+        <div id="price-preview-val" style="font-size:13px;color:var(--teal);"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-job')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveJob()"><i class="fas fa-floppy-disk"></i> Save Job</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOB DETAIL -->
+<div class="modal-overlay" id="modal-job-detail">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="detail-job-id">Job Details</div>
+      <button class="modal-close" onclick="closeModal('modal-job-detail')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-job-detail-body"></div>
+  </div>
+</div>
+
+<!-- CUSTOMER DETAIL -->
+<div class="modal-overlay" id="modal-customer-detail">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="customer-detail-title">Customer Profile</div>
+      <button class="modal-close" onclick="closeModal('modal-customer-detail')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-customer-detail-body"></div>
+  </div>
+</div>
+
+<!-- ADD / EDIT CUSTOMER -->
+<div class="modal-overlay" id="modal-new-customer">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="customer-modal-title">Add Customer</div>
+      <button class="modal-close" onclick="closeModal('modal-new-customer')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="customer-edit-id">
+      <div class="form-grid cols-1">
+        <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" id="cust-name" placeholder="e.g. Bole Food Enterprise"></div>
+        <div class="form-group"><label class="form-label">Phone *</label><input class="form-input" id="cust-phone" placeholder="+251 91 234 5678"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="cust-email" type="email" placeholder="optional"></div>
+        <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="cust-address" placeholder="e.g. Bole, Addis Ababa"></div>
+        <div class="form-group">
+          <label class="form-label">Customer Type</label>
+          <select class="form-input form-select" id="cust-type">
+            <option value="walk-in">Walk-in</option>
+            <option value="corporate">Corporate</option>
+            <option value="government">Government</option>
+            <option value="ngo">NGO / Organization</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea class="form-input form-textarea" id="cust-notes" placeholder="Any notes about this customer..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-customer')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCustomer()"><i class="fas fa-floppy-disk"></i> Save Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECORD PAYMENT -->
+<div class="modal-overlay" id="modal-record-payment">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="payment-modal-title">Record Payment</div>
+      <button class="modal-close" onclick="closeModal('modal-record-payment')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="payment-job-id-prefill">
+      <div class="form-grid cols-1">
+        <div class="form-group" style="position:relative;">
+          <label class="form-label">Job *</label>
+          <input class="form-input" id="payment-job-text" placeholder="Search job ID or customer..." autocomplete="off"
+            oninput="filterJobSuggestions()" onfocus="filterJobSuggestions()" onblur="setTimeout(()=>document.getElementById('payment-job-suggestions').style.display='none',200)">
+          <input type="hidden" id="payment-job-id">
+          <div id="payment-job-suggestions" class="autocomplete-dropdown" style="display:none;"></div>
+        </div>
+        <div id="payment-balance-info" style="display:none;padding:10px;background:var(--bg3);border-radius:var(--radius);font-size:13px;"></div>
+        <div class="form-group">
+          <label class="form-label">Amount (ETB) *</label>
+          <input class="form-input" type="number" id="payment-amount" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Payment Method *</label>
+          <select class="form-input form-select" id="payment-method">
+            <option value="telebirr">Telebirr</option>
+            <option value="cbe">CBE Birr</option>
+            <option value="cash">Cash</option>
+            <option value="bank_transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reference / Receipt No.</label>
+          <input class="form-input" id="payment-ref" placeholder="Transaction reference or receipt number">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Attach Receipt Image (Optional)</label>
+          <input class="form-input" type="file" id="payment-receipt-file" accept="image/*,.pdf">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" type="date" id="payment-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input form-textarea" style="min-height:60px;" id="payment-notes" placeholder="Optional notes..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-record-payment')">Cancel</button>
+      <button class="btn btn-primary" onclick="savePayment()"><i class="fas fa-floppy-disk"></i> Record Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD FILE PATH -->
+<div class="modal-overlay" id="modal-add-file">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add File Location</div>
+      <button class="modal-close" onclick="closeModal('modal-add-file')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="file-job-id">
+      <div style="background:var(--teal-dim2);border:1px solid var(--teal-dim);border-radius:var(--radius);padding:10px 12px;margin-bottom:14px;font-size:12px;color:var(--text2);">
+        <i class="fas fa-info-circle" style="color:var(--teal)"></i> Enter the file path where this file is saved on your computer or network drive.
+      </div>
+      <div class="form-grid cols-1">
+        <div class="form-group">
+          <label class="form-label">File Name / Label *</label>
+          <input class="form-input" id="file-name" placeholder="e.g. Banner Design v2">
+        </div>
+        <div class="form-group">
+          <label class="form-label">File Path / Location *</label>
+          <div style="display:flex;gap:8px;">
+            <input class="form-input" id="file-path" placeholder="e.g. D:\Jobs\2025\CustomerName\design_v2.psd" style="flex:1;">
+            <input type="file" id="file-uploader" style="display:none;" onchange="handleFileSelect(this)">
+            <button type="button" class="btn btn-secondary" style="white-space:nowrap;padding:0 12px;font-size:12px;height:38px;" onclick="document.getElementById('file-uploader').click()"><i class="fas fa-upload"></i> Upload File</button>
+          </div>
+          <span class="form-hint" id="file-upload-status">Or network path: \\Server\PrintJobs\JOB-0042\</span>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin:4px 0 10px 0;">
+            <input type="checkbox" id="file-send-print-queue" value="1"> 
+            <strong>Send to Printing Room Queue</strong> (Flag as ready to print)
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">File Type</label>
+          <select class="form-input form-select" id="file-type">
+            <option value="design">Design File</option>
+            <option value="proof">Proof / Preview</option>
+            <option value="final">Final / Print File</option>
+            <option value="receipt">Receipt Image</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Version</label>
+          <input class="form-input" id="file-version" placeholder="e.g. v1, v2, Final">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Approval Status</label>
+          <select class="form-input form-select" id="file-approval">
+            <option value="pending">Pending Customer Approval</option>
+            <option value="approved">Approved by Customer</option>
+            <option value="revision">Revision Requested</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input form-textarea" style="min-height:60px;" id="file-notes" placeholder="Any notes about this file..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-add-file')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFile()"><i class="fas fa-floppy-disk"></i> Save File Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD EMPLOYEE -->
+<div class="modal-overlay" id="modal-new-employee">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="employee-modal-title">Add Employee</div>
+      <button class="modal-close" onclick="closeModal('modal-new-employee')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="employee-edit-id">
+      <div class="form-grid cols-1">
+        <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" id="emp-name" placeholder="e.g. Abebe Kebede"></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="emp-phone" placeholder="+251..."></div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select class="form-input form-select" id="emp-role">
+            <option value="designer">Designer</option>
+            <option value="printer">Printer Operator</option>
+            <option value="receptionist">Receptionist</option>
+            <option value="manager">Manager</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">System Username</label><input class="form-input" id="emp-username" placeholder="e.g. abebe"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="emp-password" placeholder="Set login password"></div>
+        <div class="form-group"><label class="form-label">Monthly Salary (ETB)</label><input class="form-input" type="number" id="emp-salary" placeholder="e.g. 8000" min="0" step="100"></div>
+        <div class="form-group"><label class="form-label">Work Location / Branch</label><input class="form-input" id="emp-location" placeholder="e.g. Main Branch, Bole"></div>
+        <div class="form-group span-2"><label class="form-label">Notes</label><textarea class="form-input form-textarea" style="min-height:60px;" id="emp-notes" placeholder="Role details, responsibilities..."></textarea></div>
+
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-employee')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEmployee()"><i class="fas fa-floppy-disk"></i> Save Employee</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD STOCK MATERIAL -->
+<div class="modal-overlay" id="modal-new-stock">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="stock-modal-title">Add Material</div>
+      <button class="modal-close" onclick="closeModal('modal-new-stock')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="stock-edit-id">
+      <div class="form-grid cols-1">
+        <div class="form-group"><label class="form-label">Material Name *</label><input class="form-input" id="stock-name" placeholder="e.g. Cyan Ink, Banner Vinyl Roll..."></div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-input form-select" id="stock-category">
+            <option value="ink">Ink</option>
+            <option value="vinyl">Vinyl / Banner Material</option>
+            <option value="sticker">Sticker Material</option>
+            <option value="paper">Paper</option>
+            <option value="canvas">Canvas</option>
+            <option value="lamination">Lamination</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Current Quantity *</label><input class="form-input" type="number" id="stock-qty" placeholder="0" min="0" step="0.01"></div>
+        <div class="form-group">
+          <label class="form-label">Unit</label>
+          <select class="form-input form-select" id="stock-unit">
+            <option value="liters">Liters</option>
+            <option value="rolls">Rolls</option>
+            <option value="meters">Meters</option>
+            <option value="reams">Reams</option>
+            <option value="sheets">Sheets</option>
+            <option value="pieces">Pieces</option>
+            <option value="kg">Kg</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Minimum Alert Level</label><input class="form-input" type="number" id="stock-min" placeholder="Alert when stock goes below this" min="0" step="0.01"></div>
+        <div class="form-group"><label class="form-label">Cost per Unit (ETB)</label><input class="form-input" type="number" id="stock-cost" placeholder="For waste cost calculation" min="0" step="0.01"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-stock')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStockItem()"><i class="fas fa-floppy-disk"></i> Save Material</button>
+    </div>
+  </div>
+</div>
+
+<!-- STOCK TRANSACTION -->
+<div class="modal-overlay" id="modal-stock-transaction">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Log Stock Transaction</div>
+      <button class="modal-close" onclick="closeModal('modal-stock-transaction')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid cols-1">
+        <div class="form-group">
+          <label class="form-label">Transaction Type</label>
+          <select class="form-input form-select" id="txn-type">
+            <option value="in">Stock In (Purchase / Received)</option>
+            <option value="out">Stock Out (Used / Consumed)</option>
+            <option value="adjust">Manual Adjustment</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Material *</label>
+          <select class="form-input form-select" id="txn-material"></select>
+        </div>
+        <div class="form-group"><label class="form-label">Quantity *</label><input class="form-input" type="number" id="txn-qty" placeholder="0" min="0.01" step="0.01"></div>
+        <div class="form-group">
+          <label class="form-label">Related Job (optional)</label>
+          <input class="form-input" id="txn-job" placeholder="e.g. JOB-0042">
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea class="form-input form-textarea" style="min-height:60px;" id="txn-notes" placeholder="Supplier name, reason, etc."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-stock-transaction')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStockTransaction()"><i class="fas fa-floppy-disk"></i> Save Transaction</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOG WASTE -->
+<div class="modal-overlay" id="modal-log-waste">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Log Waste / Failed Print</div>
+      <button class="modal-close" onclick="closeModal('modal-log-waste')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid cols-1">
+        <div class="form-group">
+          <label class="form-label">Related Job (optional)</label>
+          <input class="form-input" id="waste-job" placeholder="e.g. JOB-0042">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Material Wasted *</label>
+          <select class="form-input form-select" id="waste-material"></select>
+        </div>
+        <div class="form-group"><label class="form-label">Quantity *</label><input class="form-input" type="number" id="waste-qty" placeholder="0" min="0.01" step="0.01"></div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <select class="form-input form-select" id="waste-reason">
+            <option value="print_failed">Print Failed</option>
+            <option value="wrong_color">Wrong Color / Color Mismatch</option>
+            <option value="wrong_size">Wrong Size</option>
+            <option value="material_defect">Material Defect</option>
+            <option value="operator_error">Operator Error</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Notes</label><textarea class="form-input form-textarea" style="min-height:60px;" id="waste-notes" placeholder="Additional details..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-log-waste')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveWaste()"><i class="fas fa-floppy-disk"></i> Log Waste</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW QUOTE -->
+<div class="modal-overlay" id="modal-new-quote">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="quote-modal-title">New Quote</div>
+      <button class="modal-close" onclick="closeModal('modal-new-quote')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="quote-edit-id">
+      <div class="form-grid cols-1">
+        <div class="form-group" style="position:relative;">
+          <label class="form-label">Customer *</label>
+          <input class="form-input" id="quote-customer-text" placeholder="Type customer name..." autocomplete="off"
+            oninput="filterQuoteCustomerSuggestions()" onfocus="filterQuoteCustomerSuggestions()" onblur="setTimeout(()=>document.getElementById('quote-customer-suggestions').style.display='none',200)">
+          <input type="hidden" id="quote-customer-id">
+          <div id="quote-customer-suggestions" class="autocomplete-dropdown" style="display:none;"></div>
+        </div>
+        <div class="form-group" style="position:relative;">
+          <label class="form-label">Service *</label>
+          <input class="form-input" id="quote-service-text" placeholder="Banner, Sticker, Business Card..." autocomplete="off"
+            oninput="filterQuoteServiceSuggestions();updateQuotePrice()" onfocus="filterQuoteServiceSuggestions()" onblur="setTimeout(()=>document.getElementById('quote-service-suggestions').style.display='none',200)">
+          <input type="hidden" id="quote-service-id">
+          <div id="quote-service-suggestions" class="autocomplete-dropdown" style="display:none;"></div>
+        </div>
+        <div class="form-group" id="quote-field-width" style="display:none;">
+          <label class="form-label">Width (meters)</label>
+          <input class="form-input" type="number" id="quote-width" placeholder="e.g. 3.0" step="0.1" oninput="updateQuotePrice()">
+        </div>
+        <div class="form-group" id="quote-field-height" style="display:none;">
+          <label class="form-label">Height (meters)</label>
+          <input class="form-input" type="number" id="quote-height" placeholder="e.g. 2.0" step="0.1" oninput="updateQuotePrice()">
+        </div>
+        <div class="form-group span-2" id="quote-toggle-extra-group" style="display:none; margin-top: -6px; margin-bottom: 6px;">
+          <button type="button" class="btn btn-xs btn-ghost" id="quote-btn-toggle-extra" onclick="toggleExtraFields('quote')" style="color:var(--text2);font-weight:600;"><i class="fas fa-plus"></i> <span data-i18n="btn_add_margins">Add Bleed/Margins</span></button>
+        </div>
+        <div class="form-group" id="quote-field-extra-width" style="display:none;">
+          <label class="form-label" data-i18n="calc_extra_width">Add more on Width (meters)</label>
+          <input class="form-input" type="number" id="quote-extra-width" placeholder="e.g. 0.1" step="0.01" min="0" oninput="updateQuotePrice()">
+        </div>
+        <div class="form-group" id="quote-field-extra-height" style="display:none;">
+          <label class="form-label" data-i18n="calc_extra_height">Add more on Height (meters)</label>
+          <input class="form-input" type="number" id="quote-extra-height" placeholder="e.g. 0.1" step="0.01" min="0" oninput="updateQuotePrice()">
+        </div>
+        <div class="form-group" id="quote-field-qty" style="display:none;">
+          <label class="form-label">Quantity</label>
+          <input class="form-input" type="number" id="quote-qty" placeholder="e.g. 500" oninput="updateQuotePrice()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total Price (ETB) *</label>
+          <input class="form-input" type="number" id="quote-price" placeholder="Auto-calculated or enter manually">
+        </div>
+        <div id="quote-price-preview" style="display:none;padding:10px;background:var(--teal-dim2);border:1px solid var(--teal-dim);border-radius:var(--radius);font-size:12px;color:var(--teal);"></div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input form-textarea" style="min-height:60px;" id="quote-notes" placeholder="Specifications, delivery timeline..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-quote')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveQuote()"><i class="fas fa-floppy-disk"></i> Save Quote</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SERVICE (in settings) -->
+<div class="modal-overlay" id="modal-new-service">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="service-modal-title">Add Service</div>
+      <button class="modal-close" onclick="closeModal('modal-new-service')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="service-edit-id">
+      <div class="form-grid cols-1">
+        <div class="form-group"><label class="form-label">Service Name *</label><input class="form-input" id="svc-name" placeholder="e.g. Large Format Banner"></div>
+        <div class="form-group">
+          <label class="form-label">Pricing Type *</label>
+          <select class="form-input form-select" id="svc-pricing-type" onchange="updateServicePricingFields()">
+            <option value="area">Area-based (ETB per m²)</option>
+            <option value="unit">Unit-based (ETB per piece)</option>
+            <option value="fixed">Fixed Price</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label" id="svc-rate-label">Rate (ETB per m²) *</label><input class="form-input" type="number" id="svc-rate" placeholder="0" min="0" step="0.01"></div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-input form-select" id="svc-category">
+            <option value="banner">Banner / Large Format</option>
+            <option value="sticker">Sticker</option>
+            <option value="print">Print (Paper)</option>
+            <option value="card">Business Card</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-new-service')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveService()"><i class="fas fa-floppy-disk"></i> Save Service</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header">
+      <div class="modal-title" id="confirm-title">Confirm</div>
+      <button class="modal-close" onclick="closeModal('modal-confirm')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message" style="color:var(--text2);font-size:14px;"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-confirm')">Cancel</button>
+      <button class="btn btn-danger" id="confirm-action-btn" onclick="">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

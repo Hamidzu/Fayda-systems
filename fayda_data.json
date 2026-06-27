@@ -1,0 +1,275 @@
+{
+  "users": [
+    {
+      "id": "USR-admin",
+      "username": "admin",
+      "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+      "role": "admin",
+      "name": "Admin",
+      "employeeId": null
+    },
+    {
+      "id": "USR-emp1",
+      "username": "emp1",
+      "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+      "role": "employee",
+      "name": "Dawit Bekele",
+      "employeeId": "EMP-0001"
+    }
+  ],
+  "customers": [
+    {
+      "name": "hamid",
+      "phone": "+251922525840",
+      "type": "walk-in",
+      "id": "CUST-0006",
+      "updatedAt": "2026-06-19T09:16:26.698Z",
+      "createdAt": "2026-06-19T09:16:26.698Z"
+    },
+    {
+      "name": "abenizer animal clinic",
+      "phone": "+251922525840",
+      "type": "walk-in",
+      "id": "CUST-0007",
+      "updatedAt": "2026-06-22T09:17:07.204Z",
+      "createdAt": "2026-06-22T09:17:07.204Z"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "JOB-0007",
+      "customerId": "CUST-0006",
+      "customerName": "hamid",
+      "service": "Banner (Large Format)",
+      "serviceId": "SVC-0001",
+      "width": 2,
+      "height": 3,
+      "qty": null,
+      "price": 1200,
+      "deposit": 200,
+      "employeeId": null,
+      "employeeName": null,
+      "machine": "banner_printer",
+      "status": "design",
+      "priority": "normal",
+      "notes": "",
+      "deadline": "2026-06-21",
+      "costEstimate": 0,
+      "additionalItems": [],
+      "subtasks": [
+        {
+          "id": 1,
+          "text": "Design Artwork",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        },
+        {
+          "id": 2,
+          "text": "Client Approval",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        },
+        {
+          "id": 3,
+          "text": "Print Production",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        },
+        {
+          "id": 4,
+          "text": "Finishing / Trimming",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        }
+      ],
+      "createdAt": "2026-06-19T09:16:26.699Z",
+      "updatedAt": "2026-06-19T09:24:04.224Z"
+    },
+    {
+      "id": "JOB-0006",
+      "customerId": "CUST-0001",
+      "customerName": "Bole Food Enterprise",
+      "service": "Brochure (A5)",
+      "serviceId": "SVC-0004",
+      "width": null,
+      "height": null,
+      "qty": 300,
+      "price": 4500,
+      "deposit": 2000,
+      "employeeId": "EMP-0001",
+      "employeeName": "Dawit Bekele",
+      "machine": "konica_minolta",
+      "status": "approved",
+      "priority": "normal",
+      "notes": "Product catalog. Saddle stitch binding.",
+      "deadline": "2026-06-15",
+      "costEstimate": 1200,
+      "subtasks": [
+        {
+          "id": 1,
+          "text": "Import texts & imagery",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        }
+      ],
+      "createdAt": "2026-06-18T13:36:36.022Z",
+      "updatedAt": "2026-06-20T14:53:56.300Z"
+    },
+    {
+      "id": "JOB-0008",
+      "customerId": "CUST-0007",
+      "customerName": "abenizer animal clinic",
+      "service": "Banner (Large Format)",
+      "serviceId": "SVC-0001",
+      "width": 1.5,
+      "height": 1,
+      "extraWidth": null,
+      "extraHeight": null,
+      "qty": null,
+      "price": 750,
+      "deposit": 500,
+      "employeeId": null,
+      "employeeName": null,
+      "machine": "banner_printer",
+      "status": "approved",
+      "priority": "normal",
+      "notes": "",
+      "deadline": null,
+      "costEstimate": 0,
+      "additionalItems": [
+        {
+          "desc": "",
+          "width": 1.5,
+          "height": "",
+          "qty": 1,
+          "unitPrice": 500
+        }
+      ],
+      "subtasks": [
+        {
+          "id": 1,
+          "text": "Design Artwork",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        },
+        {
+          "id": 2,
+          "text": "Client Approval",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        },
+        {
+          "id": 3,
+          "text": "Print Production",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        },
+        {
+          "id": 4,
+          "text": "Finishing / Trimming",
+          "completed": false,
+          "completedBy": null,
+          "completedAt": null
+        }
+      ],
+      "createdAt": "2026-06-22T09:17:07.206Z",
+      "updatedAt": "2026-06-22T09:17:48.859Z"
+    }
+  ],
+  "payments": [
+    {
+      "jobId": "JOB-0007",
+      "customerId": "CUST-0006",
+      "customerName": "hamid",
+      "amount": 200,
+      "method": "telebirr",
+      "ref": "Advance/Deposit",
+      "date": "2026-06-19",
+      "notes": "Advance payment at job creation",
+      "id": "PAY-0007",
+      "createdAt": "2026-06-19T09:16:26.699Z"
+    },
+    {
+      "jobId": "JOB-0007",
+      "customerId": "CUST-0006",
+      "customerName": "hamid",
+      "amount": 1000,
+      "method": "telebirr",
+      "ref": "",
+      "date": "2026-06-19",
+      "notes": "",
+      "recordedBy": "Admin",
+      "receiptFileName": "image-Photoroom - 2026-06-18T124053.347.png",
+      "id": "PAY-0008",
+      "createdAt": "2026-06-19T09:23:36.529Z"
+    },
+    {
+      "jobId": "JOB-0008",
+      "customerId": "CUST-0007",
+      "customerName": "abenizer animal clinic",
+      "amount": 500,
+      "method": "telebirr",
+      "ref": "Advance/Deposit",
+      "date": "2026-06-22",
+      "notes": "Advance payment at job creation",
+      "id": "PAY-0009",
+      "createdAt": "2026-06-22T09:17:07.206Z"
+    }
+  ],
+  "employees": [
+    {
+      "id": "EMP-0001",
+      "name": "Abdulhamid Shemsu Adem",
+      "phone": "+251922525840",
+      "role": "designer",
+      "username": "aaa",
+      "salary": 10000,
+      "location": "",
+      "notes": "",
+      "updatedAt": "2026-06-19T09:37:12.927Z",
+      "createdAt": "2026-06-19T09:37:12.927Z"
+    }
+  ],
+  "services": [
+    {
+      "id": "SVC-0001",
+      "name": "Banner (Large Format)",
+      "pricingType": "area",
+      "rate": 500,
+      "category": "banner",
+      "unit": "m²"
+    },
+    {
+      "id": "SVC-0002",
+      "name": "sticker",
+      "rate": 550,
+      "pricingType": "area",
+      "category": "sticker"
+    }
+  ],
+  "settings": {
+    "companyName": "My Print House",
+    "companyPhone": "",
+    "companyAddress": "Addis Ababa, Ethiopia",
+    "bankAccounts": [
+      {
+        "id": "ba1",
+        "name": "CBE Main Account",
+        "number": ""
+      },
+      {
+        "id": "ba2",
+        "name": "Telebirr Business",
+        "number": ""
+      }
+    ]
+  }
+}
